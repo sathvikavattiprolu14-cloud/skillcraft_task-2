@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Data Extractor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #00bcd4;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #555;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #00bcd4;
+      color: white;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #0097a7;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Product Data Extractor</h1>
+
+  <table id="productTable">
+    <tr>
+      <th>Product Name</th>
+      <th>Price</th>
+      <th>Rating</th>
+    </tr>
+  </table>
+
+  <button onclick="extractProducts()">Extract Products</button>
+  <button onclick="downloadCSV()">Download CSV</button>
+
+  <script>
+    const products = [
+      { name: "Wireless Headphones", price: "$59.99", rating: "4.5★" },
+      { name: "Smart Watch", price: "$129.99", rating: "4.7★" },
+      { name: "Bluetooth Speaker", price: "$39.99", rating: "4.3★" }
+    ];
+
+    function extractProducts() {
+      const table = document.getElementById("productTable");
+      products.forEach(p => {
+        const row = table.insertRow();
+        row.insertCell(0).innerText = p.name;
+        row.insertCell(1).innerText = p.price;
+        row.insertCell(2).innerText = p.rating;
+      });
+    }
+
+    function downloadCSV() {
+      let csvContent = "data:text/csv;charset=utf-8,Product Name,Price,Rating\n";
+      products.forEach(p => {
+        csvContent += `${p.name},${p.price},${p.rating}\n`;
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "product_data.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
